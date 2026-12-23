@@ -1,0 +1,20 @@
+name: Recoger base del bot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+permissions:
+  contents: write
+concurrency: bot
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "bbdd-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python3 bot.py
+        env:
+          TELEGRAM_BOT: ${{ secrets.TELEGRAM_BOT }}
